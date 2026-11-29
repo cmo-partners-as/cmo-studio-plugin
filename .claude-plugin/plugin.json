@@ -1,6 +1,6 @@
 {
   "name": "cmo-partners-studio",
-  "displayName": "CMO Studio",
+  "displayName": "CMO Partners Studio",
   "description": "Put apps online from Claude Code, Cursor or any AI agent: hosting (Node.js, Python, .NET, static), Postgres databases, file storage and transactional email in one place, in the region you choose, EU or US. The agent does the work over MCP, you approve the deletes.",
   "version": "1.1.0",
   "author": {
