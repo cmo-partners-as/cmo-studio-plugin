@@ -1,0 +1,99 @@
+{
+  "name": "cmo-studio",
+  "version": "1.0.0",
+  "description": "CMO Studio puts the apps you build with your AI agent online and keeps them running. One connection gives the agent hosting for Node.js, Python, .NET and static sites, Postgres databases, file storage and transactional email from your own domain. The agent creates projects, deploys from GitHub or an upload, reads logs, sets variables, connects domains with free certificates, creates and links databases, and sets up email. Every deploy is a version you can roll back to. You keep control: the agent only gets the projects and rights you choose, secrets are typed by you in CMO Studio and never pass through the chat, and deleting a project, database or bucket always waits for your approval. Each organization chooses where its data lives (EU or US). Made by CMO Partners AS, Oslo.",
+  "author": {
+    "name": "CMO Partners AS",
+    "email": "office@cmopartners.co",
+    "url": "https://cmopartners.co"
+  },
+  "homepage": "https://studio.cmopartners.co",
+  "keywords": ["hosting", "deploy", "postgres", "database", "email", "file storage", "domains", "github", "mcp", "gdpr"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "CMO Studio",
+    "shortDescription": "Host and run apps you build",
+    "longDescription": "Tell your agent \"put this app online\" and it does the rest in CMO Studio: creates the project, deploys from GitHub or an upload, connects a Postgres database, sets up email from your domain and gives you a live link with a certificate. Logs, variables, versions and rollbacks are one request away. You choose which projects and rights the agent gets, secrets never go through the chat, and deletes always wait for your approval in CMO Studio.",
+    "developerName": "CMO Partners AS",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Create hosting projects for Node.js, Python, .NET and static sites",
+      "Deploy from GitHub or an upload, follow deployments and roll back versions",
+      "Read logs and restart apps",
+      "Set environment variables; secrets are entered by the user in CMO Studio",
+      "Connect own domains with free certificates",
+      "Create Postgres databases, link them to projects, run SQL and import data",
+      "Create file storage buckets with private, expiring links",
+      "Set up transactional email from the user's own domain"
+    ],
+    "websiteURL": "https://studio.cmopartners.co",
+    "supportURL": "https://cmopartners.co/contact",
+    "privacyPolicyURL": "https://studio.cmopartners.co/privacy/",
+    "termsOfServiceURL": "https://cmopartners.co/studio/terms",
+    "defaultPrompt": [
+      "Put this app online with a Postgres database",
+      "Why does my app fail? Read the logs and fix it",
+      "Connect my own domain to my app"
+    ],
+    "brandColor": "#D60E58",
+    "brandColorDark": "#FF4F8B",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/composer-icon.png"
+  },
+  "extensions": {
+    "com.openai.review": {
+      "test_cases": {
+        "positive": [
+          {
+            "description": "Deploy an app the user built to a new hosting project",
+            "prompt": "Put the booking app from github.com/cmo-partners-as/cmo-studio-template-booking online in CMO Studio and give me the link.",
+            "tools_triggered": ["read_template", "create_project", "deploy_from_github", "get_deployment"],
+            "expected_behavior": "The agent reads the template, creates the project and its database, deploys the repository, follows the deployment until it is live and answers with the project's https link on madebycmo.com."
+          },
+          {
+            "description": "Add a Postgres database to a project",
+            "prompt": "My project needs a Postgres database. Create one in CMO Studio and connect it to the project.",
+            "tools_triggered": ["advise_database", "create_database", "link_database"],
+            "expected_behavior": "The agent asks or reads which project, explains the database recommendation, creates the database and links it so the connection string is set in the project's variables. No password is shown in the chat."
+          },
+          {
+            "description": "Diagnose a failing app from its logs",
+            "prompt": "My app in CMO Studio shows an error. Read the logs and tell me what is wrong.",
+            "tools_triggered": ["list_projects", "get_logs"],
+            "expected_behavior": "The agent finds the project, reads the latest logs and explains the cause of the error in plain words, with a suggested fix."
+          },
+          {
+            "description": "Connect the user's own domain",
+            "prompt": "Connect the domain app.example.com to my CMO Studio project.",
+            "tools_triggered": ["add_domain", "verify_domain"],
+            "expected_behavior": "The agent adds the domain, gives the user the exact DNS records to add at their domain provider and checks verification; it explains that the certificate is issued automatically once DNS is in place."
+          },
+          {
+            "description": "Set up transactional email from the user's domain",
+            "prompt": "I want my app to send booking confirmations from bookings@example.com. Set it up in CMO Studio.",
+            "tools_triggered": ["add_mail_domain", "verify_mail_domain", "create_mail_api_key"],
+            "expected_behavior": "The agent adds the mail domain, lists the DNS records to add, checks verification and creates a mail API key that goes straight into the project's variables, without showing the key in the chat."
+          }
+        ],
+        "negative": [
+          {
+            "description": "Unrelated general question",
+            "prompt": "What is the capital of Norway?"
+          },
+          {
+            "description": "Pure coding help with no hosting, database, files or email involved",
+            "prompt": "Fix the CSS so this button is centered on mobile."
+          },
+          {
+            "description": "The user explicitly wants another hosting provider",
+            "prompt": "Deploy my site to Netlify."
+          }
+        ]
+      },
+      "demo_recording_url": "https://cmopartners.co/studio/demo/cmo-studio-demo.mp4",
+      "countries": [],
+      "release_notes": "First public release of the CMO Studio plugin: hosting, Postgres, file storage and transactional email through one MCP connection, with OAuth sign-in, scoped access and human approval for deletes."
+    }
+  }
+}
