@@ -1,7 +1,7 @@
 {
   "name": "cmo-studio",
-  "description": "Put apps online from Claude Code: hosting (Node.js, Python, .NET, static), Postgres databases, file storage and transactional email in one place, GDPR-ready. The agent does the work over MCP, you approve the deletes.",
-  "version": "1.0.2",
+  "description": "Put apps online from Claude Code, Cursor or any AI agent: hosting (Node.js, Python, .NET, static), Postgres databases, file storage and transactional email in one place, in the region you choose, EU or US. The agent does the work over MCP, you approve the deletes.",
+  "version": "1.0.3",
   "author": {
     "name": "CMO Partners AS",
     "url": "https://cmopartners.co"
@@ -17,8 +17,8 @@
     "email",
     "storage",
     "mcp",
-    "europe",
-    "norway",
+    "eu",
+    "us",
     "vibe-coding"
   ]
 }
