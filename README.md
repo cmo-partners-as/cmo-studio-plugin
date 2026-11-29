@@ -10,7 +10,7 @@ In Claude Code:
 
 ```text
 /plugin marketplace add cmo-partners-as/cmo-studio-plugin
-/plugin install cmo-studio@cmo-partners
+/plugin install cmo-partners-studio@cmo-partners
 ```
 
 Then run `/mcp`, choose `cmo-studio` and sign in (a free account is made on the way). You pick which projects and rights Claude gets.
