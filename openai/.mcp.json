@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "cmo-studio": {
-      "type": "http",
-      "url": "https://studio.cmopartners.co/mcp"
-    }
-  }
-}
