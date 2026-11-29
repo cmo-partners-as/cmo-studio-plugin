@@ -1,5 +1,7 @@
 # CMO Studio for Claude Code
 
+[![CMO Studio MCP connector](https://glama.ai/mcp/connectors/io.github.cmo-partners-as/cmo-studio/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.cmo-partners-as/cmo-studio)
+
 Put the app you built with Claude Code online: hosting, a Postgres database, file storage and email from your own domain, in one place. Claude does the work through the CMO Studio MCP server; you approve the deletes. Data stays in the region you choose, EU or US. GDPR-ready, free to start, no card.
 
 ## Install
